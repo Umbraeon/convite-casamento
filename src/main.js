@@ -1,25 +1,30 @@
-const elements = {
-    sideCover: document.getElementById('sideCover'),
-    openButton: document.getElementById('openButton')
-};
+// Configuração da abertura do convite
+const sideCover = document.getElementById('sideCover');
+const openButton = document.getElementById('openButton');
 
-let isOpen = false;
-
-function init() {
-    elements.openButton.addEventListener('click', openCover);
-    elements.sideCover.addEventListener('click', openCover);
+function openInvitation() {
+    sideCover.classList.add('open');
 }
 
-function openCover(e) {
-    if (e) e.stopPropagation();
-    if (isOpen) return;
-    
-    isOpen = true;
-    elements.sideCover.classList.add('open');
-}
+// Event listeners
+openButton.addEventListener('click', openInvitation);
+sideCover.addEventListener('click', openInvitation);
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-} else {
-    init();
-}
+// Touch para mobile
+sideCover.addEventListener('touchstart', function(e) {
+    e.preventDefault();
+    openInvitation();
+}, { passive: false });
+
+// Adicionar efeito de clique no lacre
+openButton.addEventListener('mousedown', function() {
+    this.style.transform = 'scale(0.95)';
+});
+
+openButton.addEventListener('mouseup', function() {
+    this.style.transform = 'scale(1.05)';
+});
+
+openButton.addEventListener('mouseleave', function() {
+    this.style.transform = 'scale(1)';
+});

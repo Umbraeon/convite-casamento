@@ -85,13 +85,13 @@ body {
   opacity: 0.8;
 }
 
-/* ===== COVER LATERAL COM CORREÇÕES ===== */
+/* ===== COVER LATERAL SEM BLUR ===== */
 .side-cover {
   position: absolute;
-  top: -1px; /* 👈 CORREÇÃO: cobre a linha branca */
+  top: -1px;
   left: -1px;
   width: 50%;
-  height: calc(100% + 2px); /* 👈 CORREÇÃO: cobre a linha branca */
+  height: calc(100% + 2px);
   background: linear-gradient(135deg, var(--terracota) 0%, var(--terracota-light) 100%);
   z-index: 20;
   transform-origin: left center;
@@ -100,7 +100,6 @@ body {
   transition: transform 1.5s cubic-bezier(0.77, 0, 0.175, 1),
               box-shadow 1.2s ease;
   
-  /* 👇 BORDAS ARREDONDADAS QUE SE MANTÊM NA ANIMAÇÃO */
   border-top-left-radius: 12px;
   border-bottom-left-radius: 12px;
   border-top-right-radius: 0;
@@ -108,23 +107,22 @@ body {
   
   border-right: 2px solid var(--gold);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
-  backface-visibility: hidden;
   cursor: pointer;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   
-  /* 👇 GARANTE QUE AS BORDAS NÃO DISTORÇAM */
-  transform: rotateY(0deg) translateZ(0);
+  /* GARANTIR QUE O CONTEÚDO NÃO FIQUE VISÍVEL QUANDO ABERTO */
+  overflow: hidden;
 }
 
-/* ===== LADO TRASEIRO DA CAPA COM BORDAS CORRETAS ===== */
+/* ===== LADO TRASEIRO DA CAPA ===== */
 .side-cover::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(135deg, #8A4A42 0%, #A1584D 100%);
   transform: rotateY(180deg);
-  backface-visibility: hidden;
   
-  /* 👇 MESMAS BORDAS DO LADO DA FRENTE */
   border-top-left-radius: 12px;
   border-bottom-left-radius: 12px;
   border-top-right-radius: 0;
@@ -132,15 +130,12 @@ body {
   
   opacity: 0.9;
   border-left: 2px solid var(--gold);
+  
+  /* GARANTIR QUE O LADO TRASEIRO CUBRA TUDO */
+  z-index: 1;
 }
 
-/* ===== ESTADO ABERTO MANTENDO BORDAS ===== */
-.side-cover.open {
-  transform: rotateY(-160deg) translateZ(0); /* 👈 translateZ(0) ajuda nas bordas */
-  box-shadow: -15px 0 35px rgba(0, 0, 0, 0.2);
-}
-
-/* ===== CONTEÚDO DA CAPA ===== */
+/* ===== CONTEÚDO DA CAPA SEM BLUR ===== */
 .cover-content {
   height: 100%;
   display: flex;
@@ -148,58 +143,46 @@ body {
   align-items: center;
   justify-content: center;
   padding: 32px 24px;
-  backface-visibility: hidden;
-  transform: translateZ(1px);
   position: relative;
   z-index: 2;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* GARANTIR QUE O CONTEÚDO SEJA ESCONDIDO QUANDO ABERTO */
+  backface-visibility: hidden;
+}
+
+/* ===== ESTADO ABERTO - ESCONDER CONTEÚDO ===== */
+.side-cover.open .cover-content {
+  visibility: hidden;
+  opacity: 0;
+  transition: visibility 0s 0.5s, opacity 0.5s ease;
 }
 
 .cover-inner {
   text-align: center;
   color: var(--text-light);
   width: 100%;
-}
-
-.cover-inner h2 {
-  font-family: var(--font-serif);
-  font-size: 24px;
-  margin-bottom: 16px;
-  font-weight: 500;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-.cover-inner p {
-  font-size: 16px;
-  margin-bottom: 8px;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
-}
-
-.couple-names {
-  font-family: var(--font-serif);
-  font-size: 20px;
-  margin: 20px 0;
-  color: var(--gold-light);
-  font-weight: 500;
-  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+  transform: translateZ(0);
 }
 
 /* ===== ELEMENTOS DECORATIVOS DO COVER ===== */
 .cover-elements {
   display: flex;
   justify-content: center;
-  margin: 20px 0;
+  margin: 40px 0 60px 0;
 }
 
 .wheat, .flower {
-  font-size: 20px;
+  font-size: 24px;
   color: var(--gold-light);
-  margin: 0 8px;
-  text-shadow: 0 0 6px rgba(212, 175, 55, 0.4);
+  margin: 0 12px;
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
 }
 
 /* ===== LACRE REFINADO ===== */
 .open-button {
-  margin-top: 24px;
+  margin-top: 0;
   cursor: pointer;
   transition: transform 0.3s ease;
   position: relative;
@@ -252,15 +235,15 @@ body {
 @keyframes open-shadow {
   0%   { 
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
-    transform: rotateY(0deg) translateZ(0);
+    transform: rotateY(0deg);
   }
   50%  { 
     box-shadow: -8px 0 25px rgba(0, 0, 0, 0.15);
-    transform: rotateY(-80deg) translateZ(0);
+    transform: rotateY(-80deg);
   }
   100% { 
     box-shadow: -15px 0 35px rgba(0, 0, 0, 0.2);
-    transform: rotateY(-160deg) translateZ(0);
+    transform: rotateY(-160deg);
   }
 }
 
@@ -474,6 +457,31 @@ h2::after {
   .seal-icon {
     font-size: 18px;
   }
+  
+  .cover-elements {
+    margin: 30px 0 50px 0;
+  }
+  
+  .wheat, .flower {
+    font-size: 20px;
+    margin: 0 8px;
+  }
+  
+  h1 {
+    font-size: 28px;
+  }
+  
+  .names {
+    font-size: 24px;
+  }
+  
+  h2 {
+    font-size: 20px;
+  }
+  
+  .message, .rsvp-section {
+    font-size: 15px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -509,18 +517,6 @@ h2::after {
     font-size: 36px;
   }
   
-  .cover-inner h2 {
-    font-size: 28px;
-  }
-  
-  .cover-inner p {
-    font-size: 18px;
-  }
-  
-  .couple-names {
-    font-size: 22px;
-  }
-  
   .message, .rsvp-section {
     font-size: 18px;
   }
@@ -537,5 +533,14 @@ h2::after {
   .flourish {
     width: 120px;
     height: 20px;
+  }
+  
+  .cover-elements {
+    margin: 50px 0 80px 0;
+  }
+  
+  .wheat, .flower {
+    font-size: 28px;
+    margin: 0 16px;
   }
 }
